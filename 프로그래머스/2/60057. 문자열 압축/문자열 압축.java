@@ -3,7 +3,7 @@ class Solution {
         int n = s.length();
         int minLen = n;
 
-        for (int unit = 1; unit <= n; unit++) {
+        for (int unit = 1; unit <= n / 2; unit++) {
             minLen = Math.min(minLen, compressLength(s, unit));
         }
         return minLen;
@@ -16,7 +16,7 @@ class Solution {
         String prev = s.substring(0, unit);
         int count = 1;
 
-        for (int i = unit; i < n; i+= unit) {
+        for (int i = unit; i < n; i += unit) {
             int end = Math.min(i + unit, n);
             String cur = s.substring(i, end);
 
